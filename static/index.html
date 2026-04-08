@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CogniSync AI</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+  <h1>🤖 CogniSync AI Assistant</h1>
+
+  <input 
+    type="text" 
+    id="input" 
+    placeholder="Type your task or note..." 
+    style="width: 300px; padding: 10px;"
+  >
+
+  <br><br>
+
+  <button onclick="send()" style="padding: 10px 20px;">
+    Send
+  </button>
+
+  <p id="output" style="margin-top: 20px; font-weight: bold;"></p>
+
+  <script>
+    async function send() {
+      const query = document.getElementById("input").value;
+
+      const res = await fetch("/chat?query=" + encodeURIComponent(query));
+      const data = await res.json();
+
+      document.getElementById("output").innerText = data.response;
+    }
+  </script>
+
+</body>
+</html>
